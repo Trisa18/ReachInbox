@@ -1,16 +1,17 @@
-const baseUrl = process.env.NEXT_PUBLIC_API_URL;
+const BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
 
-export async function fetchApi(path: string, options: RequestInit = {}) {
-  const url = path.startsWith('http') ? path : `${baseUrl}${path}`;
-  const res = await fetch(url, {
+export async function fetchApi(
+  path: string, 
+  options: RequestInit = {}
+) {
+  return fetch(`${BASE_URL}${path}`, {
     ...options,
     credentials: 'include',
     headers: {
       'Content-Type': 'application/json',
-      ...(options.headers || {}),
-    },
-  });
-  return res;
+      ...(options.headers || {})
+    }
+  })
 }
 
 export const api = {

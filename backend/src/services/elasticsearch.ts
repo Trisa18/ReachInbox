@@ -1,11 +1,25 @@
 import { Client } from '@elastic/elasticsearch';
 import { config } from '../config';
 
+const ELASTICSEARCH_URL = process.env.ELASTICSEARCH_URL || 'http://localhost:9200';
+
 export const esClient = new Client({
-  node: config.elasticsearch.node,
+  node: ELASTICSEARCH_URL,
+  tls: {
+    rejectUnauthorized: false
+  },
   maxRetries: 3,
   requestTimeout: 10000,
 });
+
+export async function checkElasticsearch() {
+  try {
+    await esClient.ping()
+    console.log('[Elasticsearch] Connected successfully')
+  } catch (error) {
+    console.error('[Elasticsearch] Connection failed:', error)
+  }
+}
 
 export const EMAILS_INDEX = config.elasticsearch.index; // "emails"
 
