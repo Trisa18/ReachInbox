@@ -46,6 +46,7 @@ services:
     name: reachinbox-redis
     plan: free
     maxmemoryPolicy: noeviction
+    ipAllowList: []
 
 databases:
   - name: reachinbox-db
