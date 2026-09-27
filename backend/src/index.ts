@@ -20,7 +20,7 @@ import './config/passport';
 
 const app = express();
 
-app.use(cors({ origin: config.corsOrigin, credentials: true }));
+app.use(cors({ origin: process.env.FRONTEND_URL, credentials: true }));
 app.use(express.json());
 
 app.use(sessionMiddleware);
@@ -119,9 +119,10 @@ async function bootstrap() {
     console.log(`[ReachInbox] BullMQ Worker started with concurrency: ${config.workerConcurrency}`);
 
     // 4. Start HTTP Server
-    const server = app.listen(config.port, () => {
-      console.log(`[ReachInbox Backend] Server listening on http://localhost:${config.port}`);
-      console.log(`[ReachInbox Backend] Admin BullMQ Dashboard: http://localhost:${config.port}/admin/queues`);
+    const PORT = process.env.PORT || 5000;
+    const server = app.listen(PORT, () => {
+      console.log(`[ReachInbox Backend] Server listening on port ${PORT}`);
+      console.log(`[ReachInbox Backend] Admin BullMQ Dashboard: /admin/queues`);
     });
 
     // Graceful Shutdown

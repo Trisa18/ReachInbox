@@ -11,8 +11,8 @@ export const sessionMiddleware = session({
   store: new MemStore({ checkPeriod: 86400000 }),
   cookie: {
     httpOnly: true,
-    secure: false,
-    sameSite: 'lax',
+    secure: process.env.NODE_ENV === 'production',
+    sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
     maxAge: 1000 * 60 * 60 * 24 * 7, // 7 days
   },
 });
